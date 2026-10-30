@@ -5,7 +5,7 @@ import { parse } from '@retorquere/bibtex-parser';
 import path from 'node:path';
 
 const BIB = 'src/data/publications.bib';
-const EXPECT = { pdf: 19, arxiv: 17, selected: 3, html: 1, abstract: 26 };
+const EXPECT = { pdf: 20, arxiv: 17, selected: 3, html: 1, abstract: 27 };
 
 const bib = parse(readFileSync(BIB, 'utf8'));
 const problems = [];

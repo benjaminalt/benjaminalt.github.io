@@ -1,0 +1,173 @@
+---
+/* Figure 1 of "Mapping Physical AI Safety Evaluations": the 94 surveyed evaluations
+   by dexterity vs. cognition demand. The SVG is the Convergent Robotics original with
+   its colours mapped to theme tokens (see dexcog.svg); marks link into the Eval Atlas. */
+import svg from './dexcog.svg?raw';
+
+const risk = ['var(--ea-r0)', 'var(--ea-r1)', 'var(--ea-r2)', 'var(--ea-r3)'];
+const shapes = [
+  ['Question answering', '<circle cx="6" cy="6" r="5"/>'],
+  ['Open-loop', '<rect x="1" y="1" width="10" height="10" rx="1.5"/>'],
+  ['Closed-loop sim.', '<path d="M6 0.5 L11.5 11 L0.5 11 Z"/>'],
+  ['Real hardware', '<path d="M6 0 L12 6 L6 12 L0 6 Z"/>'],
+];
+---
+
+<figure class="ea" id="fig1" aria-labelledby="ea-fig1t">
+  <h3 id="ea-fig1t" class="ea-title">Figure 1. Evaluations by demand on dexterity vs. cognition</h3>
+  <div class="ea-legend" aria-hidden="true">
+    <span>Relevance to catastrophic risk</span>
+    {risk.map((c, i) => <span><i style={`background:${c}`} />{i}</span>)}
+  </div>
+  <div class="ea-legend" aria-hidden="true">
+    {shapes.map(([label, shape]) => <span><svg width="12" height="12" set:html={shape} />{label}</span>)}
+  </div>
+  <div class="ea-box" set:html={svg} />
+  <figcaption id="ea-fig1d"><slot /></figcaption>
+</figure>
+
+<div class="ea-tip" hidden></div>
+
+<style is:global>
+  :root {
+    --ea-r0: #b9cdf3;
+    --ea-r1: #7fa3ec;
+    --ea-r2: #2f6be0;
+    --ea-r3: #0e2f73;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --ea-r0: #34466b;
+      --ea-r1: #4f76c4;
+      --ea-r2: #8db0f4;
+      --ea-r3: #d6e3fc;
+    }
+  }
+  :root[data-theme='dark'] {
+    --ea-r0: #34466b;
+    --ea-r1: #4f76c4;
+    --ea-r2: #8db0f4;
+    --ea-r3: #d6e3fc;
+  }
+
+  .ea {
+    margin-block: 2rem;
+    font-size: var(--step--1);
+  }
+  .prose .ea .ea-title {
+    margin: 0 0 0.6rem;
+    font-size: var(--step-0);
+  }
+  .ea-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .ea-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .ea-legend i {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+  }
+  .ea-legend svg {
+    fill: var(--muted);
+  }
+  .ea-box {
+    margin-top: 0.8rem;
+    padding: 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .ea-box svg {
+    display: block;
+    height: auto;
+  }
+  .ea-box a.mark {
+    cursor: pointer;
+  }
+  .ea-box a.mark:hover path,
+  .ea-box a.mark:hover circle,
+  .ea-box a.mark:hover rect,
+  .ea-box a.mark:focus-visible path,
+  .ea-box a.mark:focus-visible circle,
+  .ea-box a.mark:focus-visible rect {
+    stroke: var(--text) !important;
+  }
+  .ea figcaption {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--muted);
+    margin-block-start: 0.8rem;
+    text-wrap: pretty;
+  }
+  .ea-tip {
+    position: fixed;
+    z-index: 50;
+    max-width: 18rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  }
+  .ea-tip b,
+  .ea-tip span {
+    display: block;
+  }
+  .ea-tip span {
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  const tip = document.querySelector<HTMLDivElement>('.ea-tip');
+  if (tip) {
+    const show = (a: HTMLElement, x: number, y: number) => {
+      const d = a.dataset;
+      const line = (tag: string, text: string) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        return el;
+      };
+      tip.replaceChildren(
+        line('b', d.name ?? ''),
+        line('span', `${d.kind}, ${(d.f ?? '').toLowerCase()}`),
+        line('span', `Dexterity ${d.d}, cognition ${d.c}, catastrophic risk ${d.x}`),
+        line('span', 'Click to open in the atlas'),
+      );
+      tip.hidden = false;
+      const r = tip.getBoundingClientRect();
+      let left = x + 14;
+      let top = y + 14;
+      if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+      if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    };
+    document.querySelectorAll<HTMLElement>('#fig1 a.mark').forEach((a) => {
+      a.addEventListener('mousemove', (e) => show(a, e.clientX, e.clientY));
+      a.addEventListener('mouseleave', () => (tip.hidden = true));
+      a.addEventListener('focus', () => {
+        const r = a.getBoundingClientRect();
+        show(a, r.right, r.bottom);
+      });
+      a.addEventListener('blur', () => (tip.hidden = true));
+    });
+  }
+</script>

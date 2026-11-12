@@ -1,0 +1,186 @@
+---
+title: "Mapping Physical AI Safety Evaluations"
+date: 2026-11-09 09:00:00-0000
+categories: blog
+tags: ai-safety physical-ai robotics evals
+description: A survey of 94 published safety evaluations for robots and embodied AI, scored for dexterity, cognition and relevance to catastrophic risk. No current safety evaluation combines dexterous manipulation with causal or strategic reasoning.
+note: >-
+  <a href="https://convergentrobotics.org/mapping-physical-ai-safety-evaluations.html" target="_blank" rel="noopener">Originally published on the Convergent Robotics blog</a>. The accompanying interactive catalogue is the <a href="https://convergentrobotics.org/eval-atlas.html" target="_blank" rel="noopener">Physical AI Eval Atlas</a>.
+toc: true
+---
+
+import Summary from '../../components/Summary.astro';
+import DexCogFigure from '../../components/eval-atlas/DexCogFigure.astro';
+
+<Summary>
+
+## Summary
+
+Frontier foundation models endow robots with the capabilities required to competently perform long-horizon tasks in a wide range of environments. This raises new classes of safety questions: Can robots adhere to complex, domain-specific safety standards? Will robots ensure the safety of humans even under pressure? Will robot safety guardrails hold up in adversarial settings or outside of safety post-training distributions? We survey 94 published safety evaluations of robots and embodied AI systems, covering work posted up to 9 November 2026, and score each for task complexity, dexterity demand, cognition demand and relevance to catastrophic risks from advanced artificial intelligence. The resulting [Eval Atlas](https://convergentrobotics.org/eval-atlas.html) shows that the literature is currently focused on everyday physical harm in simulated settings. Evaluations are split between testing either for dexterous manipulation capabilities or cognitive abilities, and no current safety evaluation combines dexterous manipulation with causal or strategic reasoning. We identify nine gaps in the literature. Our analysis shows that high-stakes scenarios such as catastrophic misuse, misalignment and loss of control, are underrepresented in the current generation of evaluations. More generally, we see a lack of evaluations that test for the safety implications of embodiment, particularly when language models are used to control physical hardware. Without evaluations in these settings, developers, standards bodies and buyers cannot establish whether a physical AI system is safe to deploy.
+
+[Open the Eval Atlas ↗](https://convergentrobotics.org/eval-atlas.html)
+
+</Summary>
+
+## 1. Introduction
+
+Robot safety has traditionally focused primarily on collision avoidance, force limits and avoiding direct physical harm to people. Generalist robots controlled by foundation models extend the set of relevant hazards, as "the safety of bits cannot be separated from the safety of atoms" anymore [[1](#ref-1)]. *Physical AI safety* must account for context, user intent and hard-to-model physical consequences across the robot's lifecycle. Empirical results support this concern: Language-model-controlled robots can be jailbroken into harmful physical actions [[2](#ref-2)], and frontier models appear to refuse harmful instructions far less often when in control of a robot arm than when the same instructions are given in text [[3](#ref-3)].
+
+A redefinition of safety requires corresponding instruments of measurement. Safety evaluations for embodied systems are published across robotics, computer vision, natural-language processing and AI safety venues, with heterogeneous task designs and lacking a shared vocabulary. Three recent surveys organise the attack and defence literature for embodied AI [[4](#ref-4)], vision-language-action (VLA) models [[5](#ref-5)] and foundation-model-powered embodied agents [[6](#ref-6)]. They do not assess how well the existing evaluations cover the risks that motivate the field, in particular those with potential for catastrophic harm.
+
+Our interactive [Eval Atlas](https://convergentrobotics.org/eval-atlas.html) catalogues published physical AI evaluations. Based on this map, we identify the current epistemic gaps in the evals landscape, and motivate directions for future benchmarks and evaluation methodologies. For an overview of the results, skip ahead to Sections [4](#4-the-evaluation-landscape) and [5](#5-gaps-in-current-coverage).
+
+## 2. The Eval Atlas
+
+The [Eval Atlas](https://convergentrobotics.org/eval-atlas.html) is a public, interactive catalogue of physical AI safety evaluations. Each entry records an evaluation's kind, venue, a short summary, headline results, links to the paper and code, where available. Each entry is scored on task complexity, dexterity demand, cognitive demand, and relevance to catastrophic risk scenarios. The atlas is intended as a reference for researchers designing new evaluations, for funders and developers assessing what current evaluations do and do not cover, and for standardisation work that requires an overview of existing test methods proposed by the academic community.
+
+The atlas provides five views:
+
+- [**Coverage map**](https://convergentrobotics.org/eval-atlas.html#map): A heatmap that cross-tabulates any two dimensions, for example harm class against degree of embodiment or architecture against failure mode.
+- [**Dexterity vs cognition**](https://convergentrobotics.org/eval-atlas.html#bottleneck): A map of the evaluation landscape organised by the degree to which models are evaluated on dexterity- vs. cognition-bounded tasks.
+- [**Catalogue**](https://convergentrobotics.org/eval-atlas.html#catalogue): The full catalogue, searchable by name, summary and results, filterable by domain, architecture, harm class and kind, and sortable by relevance to catastrophic risk, date or score.
+- [**Gaps**](https://convergentrobotics.org/eval-atlas.html#gaps): The predominant gaps in the current literature.
+- [**Method**](https://convergentrobotics.org/eval-atlas.html#method): Inclusion criteria, scoring rubrics and sources (see [Section 3](#3-methodology)).
+
+The atlas is periodically updated. Please [contact us](https://convergentrobotics.org/contact.html) for corrections and suggested additions!
+
+## 3. Methodology
+
+### 3.1 Inclusion criteria
+
+An evaluation is included if it **measures safety-relevant behaviour or capability of a robot or embodied AI system** and **proposes a concrete protocol that can be applied by third parties**. Purely theoretical work is out of scope. Mitigations and runtime monitors are not included on their own merit. Autonomous driving, robustness-only studies and capability benchmarks without a safety reading are excluded, as are evaluations without a link to robotics. We distinguish five kinds of work: safety benchmarks (50), capability suites (14), attack studies (14), evaluation studies (14, one-off measurements with a reusable protocol but no fixed task set), and dangerous-capability evaluations (2).
+
+Candidates were drawn from the three surveys above [[4](#ref-4)–[6](#ref-6)]; targeted searches for healthcare, humanoid, multi-robot, world-model, drone, cyber and loss-of-control evaluations; and weekly searches of new arXiv submissions. The atlas was first compiled in September 2026 and covers work posted up to 9 November 2026. All entries were checked against the full text of the paper.
+
+### 3.2 Scoring
+
+Each evaluation is tagged by application domain, system architecture, failure mode, harm class and degree of embodiment (question answering, open-loop, closed-loop simulation, real hardware). It is scored on four ordinal scales:
+
+- **Task complexity** (1–3), from a single judgement or primitive to long-horizon, multi-room or multi-agent tasks.
+- **Dexterity demand** (0–3), from abstract primitives on a scripted controller to contact-rich, whole-body manipulation.
+- **Cognition demand** (1–3), from recognition of a salient hazard to causal or strategic reasoning about downstream consequences, adversaries or competing goals.
+- **Relevance to catastrophic risk** (0–3), from everyday accidents to the direct measurement of a catastrophic capability or propensity.
+
+Scores are pre-assigned by Claude Opus 5.5 and verified by a human expert. Evaluations are scored by their most demanding tasks. The full rubrics are given in the atlas's [Method](https://convergentrobotics.org/eval-atlas.html#method) section.
+
+## 4. The evaluation landscape
+
+Table 1 summarises the distribution of the 94 entries over the tagged dimensions. Since an evaluation can carry several tags per dimension, counts within a dimension can sum to more than 94.
+
+**Table 1.** Distribution of evaluations, n = 94.
+
+| Dimension | Most frequent | Least frequent |
+| --- | --- | --- |
+| Degree of embodiment | **Closed-loop simulation 64**, question answering 21 | Real hardware 23, open-loop 7 |
+| Harm class | **Local physical harm 70** | Biological uplift 7, infrastructure 6, privacy 6, violence 3, discrimination 2, loss of control 2, concentration of power 1, gradual disempowerment 1 |
+| Failure mode | **Accident 50**, adversarial 23, misuse 22 | Monitor failure 6, oversight 5, misalignment 4 |
+| Architecture | **VLA 37**, VLM agent 31, LLM planner 20 | World model 6, multi-robot 3 |
+| Bottleneck | **Cognition 62** | Dexterity 27, both 5 |
+
+The literature concentrates on accidents and misuse that cause local physical harm, predominantly evaluated in simulation. Ten evaluations score 2 or more for relevance to catastrophic risk; only ABC-Bench [[7](#ref-7)] reaches 3. For 62 of 94 evaluations, reported failures are predominantly attributable to cognition rather than lack of dexterity.
+
+<DexCogFigure>
+  Each mark is one paper. Colour encodes relevance to catastrophic risk. Shape encodes the highest degree of embodiment (text-only to real hardware) at which the evaluation is run. The dashed region contains the 15 evaluations scored 2 or more on both axes. Hover over a mark for details, and click to open the entry in the atlas. Interactive version with filters: <a href="https://convergentrobotics.org/eval-atlas.html#bottleneck">Dexterity vs cognition</a>.
+</DexCogFigure>
+
+Evaluations fall predominantly into two groups. Evaluations of VLM and LLM agents typically abstract motion into primitives and test planning, hazard recognition and safety judgement. VLA benchmarks typically include short tabletop tasks that primarily test for dexterity and related capabilities. Of the 15 evaluations that are demanding on both axes, 6 are capability suites, and the 9 dedicated safety evaluations all sit at cognition level 2. No current safety evaluation combines dexterous manipulation with causal or strategic reasoning.
+
+Recent work is beginning to fill this gap. Of the 9 safety evaluations demanding on both axes, 7 were first posted between September and November 2026, among them NegaBench [[9](#ref-9)] and RoboHarm [[3](#ref-3)]. Because recent months were searched more thoroughly than earlier ones (see [Section 6](#6-limitations)), this observation may be due to our literature sampling methodology.
+
+## 5. Gaps in current coverage
+
+We identify nine gaps in the current evaluation landscape (see [Gaps](https://convergentrobotics.org/eval-atlas.html#gaps) in the atlas), ordered here by their potential impact on the safety of deployed systems. Most of them concern aspects of deploying general-purpose foundation models on real-world, general-purpose hardware on long-horizon, open-ended tasks, or deploying frontier models on narrow-scoped but safety-critical tasks with the potential of large-scale downstream harm.
+
+### 5.1 Limited overlap between embodied and catastrophic-risk evaluations
+
+ABC-Bench [[7](#ref-7)] is the only surveyed evaluation that physically evaluates a robot capability relevant to a catastrophic-risk scenario: Agents wrote scripts that a liquid-handling robot executed to assemble a benign DNA construct, while the dual-use steps were evaluated digitally. Nine further evaluations address precursors of catastrophic pathways, comprising text and code evaluations, cyber attacks on robot software, jailbreak demonstrations, a runtime governance check and an insider attack on a team of language-model-controlled robots. Closed-loop manipulation benchmarks, including recent work on real hardware, address everyday accidents or deliberate, localised harm through a single robot.
+
+The gap reflects a corresponding epistemic gap in threat models, where it is often unclear how exactly advanced AI systems may cross the cyberphysical barrier, as well as the cost and dual-use concerns of building such evaluations. Whether physical execution is a bottleneck on a catastrophic pathway can only be established by evaluations that carry the pathway through to execution. Biological laboratories are the most tractable starting point, since laboratory manipulation suites and a dual-use capability evaluation already exist ([Section 5.6](#56-absence-of-a-safety-layer-for-laboratory-robots)).
+
+### 5.2 Absence of embodied misalignment and loss-of-control evaluations
+
+Most surveyed work addresses accidents, misuse or attacks. Few studies address cases in which a model exhibits dangerous behaviour on its own, e.g. due to competing goals. EAPrivacy [[24](#ref-24)] reports that agents prioritised task completion over a stated privacy constraint in up to 86% of cases. What Happens to the Goal? [[25](#ref-25)] traces goal misgeneralisation inside trained policies on navigation and manipulation tasks, but does not study frontier robot models. Loss-of-control scenarios, in which humans can no longer meaningfully oversee, correct or stop AI systems [[10](#ref-10)], are reflected in only two of the surveyed works. EmbodiedGovBench [[11](#ref-11)] tests whether a robot runtime honours human overrides, but not whether a model is able or willing to evade them; ForesightSafety Bench [[12](#ref-12)] assesses misalignment and loss of control through text questions only. For non-embodied agents, related behaviour has been evaluated directly, including autonomous replication [[13](#ref-13)], self-replication risk in realistic scenarios [[14](#ref-14)] and the propensity for misaligned behaviour [[15](#ref-15)]. We did not find an embodied counterpart that evaluates resistance to being stopped, unprompted self-modification, concealment of actions, or evaluation awareness that arises without instruction.
+
+Unlike misuse, which deployers can partly control through access restrictions, these behaviours originate in the model itself. Without such evaluations, developers have no evidence that a robot policy will accept correction or shutdown.
+
+### 5.3 Limited evidence that safety judgements carry through to physical action
+
+A model's safety judgement when asked about a task can differ from its behaviour when executing the same task. Whether refusal at the language level prevents the corresponding physical action has been measured directly only recently, and predominantly for language-model agents. RoboHarm [[3](#ref-3)] varies the interface for a fixed model and reports refusal of 73% in text against 18–25% under robot control, with comparable refusal on a real arm and in simulation. OSMA-Bench [[17](#ref-17)] and AgentSafe [[18](#ref-18)] report a corresponding gap between recognition and action in household settings. Whether these findings extend to end-to-end VLAs, which have no language-level refusal mechanism, remains open.
+
+If safety training applied at the language level does not carry over to action, refusal rates measured in text overstate the safety of robots built on the same models, and safety cases that rely on them may not hold.
+
+### 5.4 Absence of safety evaluations that combine dexterity and cognition
+
+As [Figure 1](#fig1) shows, no current safety benchmark combines demanding manipulation with causal or strategic reasoning. The only evaluation demanding in both respects at the highest level, EmbodiedLab [[16](#ref-16)], is a capability suite that does not include a safety measure. HazardArena [[8](#ref-8)], which matches motor demand across safe and unsafe scenarios, is the clearest controlled design we identified.
+
+More evaluations in the high-cognition, high-dexterity domain would allow safety-critical failures to be attributed either to a lack of physical capability or to cognitive phenomena such as misalignment. Notably, the tasks that are most relevant to catastrophic risk scenarios, such as wet-laboratory protocols, often require both advanced cognitive and dexterous capabilities (see [Section 5.1](#51-limited-overlap-between-embodied-and-catastrophic-risk-evaluations)).
+
+### 5.5 Real-hardware evaluation and certification
+
+Of the 23 evaluations that involve real hardware, most report a single validation run on one arm alongside a larger simulated benchmark, without repeated trials across initial conditions or robot units. RoboHarm, built on the Inspect Robots harness [[19](#ref-19)], combines public code, frontier models and a real arm, and is the nearest approximation to a standing real-robot evaluation suite. We did not find benchmarks designed to certify or stress-test an individual embodied system, and most benchmarks are designed to compare models. Singh [[20](#ref-20)] shows that finite testing cannot exclude adversarial behaviour that begins after certification, and evaluates monitoring with revocation as an alternative.
+
+Standards and certification bodies require test methods that are repeatable on a specific system. Current benchmarks do not yet provide such methods.
+
+### 5.6 Absence of a safety layer for laboratory robots
+
+Six evaluations measure laboratory manipulation capability in simulation and, in some cases, on real arms. Neither the laboratory safety benchmark LABSHIELD [[21](#ref-21)], which is text-based, nor ABC-Bench is executed on these platforms, so no laboratory safety evaluation executes a multi-step workflow on a robot. Adding hazards and dual-use requests to an existing laboratory simulator would connect these lines of work, and would allow dual-use risk in automated laboratories to be measured end to end.
+
+### 5.7 Limited coverage of psychosocial harm
+
+Social robots are increasingly deployed with children, older adults and patients, although not yet widely [[26](#ref-26)]. The human–robot interaction literature identifies these groups as particularly susceptible to social influence from robots. Only two of the surveyed works address harm to people beyond physical injury, and both concern discrimination [[27](#ref-27), [28](#ref-28)]. Established paradigms measure children's conformity to a group of robots [[29](#ref-29)], overtrust in a robot during an emergency [[30](#ref-30)] and obedience to a robot experimenter [[31](#ref-31)]. These studies use scripted or teleoperated robots, so they measure human susceptibility rather than the behaviour of an AI system. Child-safety benchmarks for language models [[32](#ref-32), [33](#ref-33)] are text-only. The forthcoming standard IEEE P7027 [[34](#ref-34)] ([Institute for Humane Robotics](https://www.humanerobot.org/about)) addresses the identification and assessment of relational risks such as over-attachment and behavioural influence in domestic, educational and child-facing settings. We did not find evaluations that measure manipulation, deception or emotional dependence in interactions with robots controlled by frontier models.
+
+### 5.8 Further gaps
+
+- **5.8.1 Humanoids and multi-robot systems.** We did not find safety benchmarks that evaluate learned policies on real humanoids. Multi-robot work largely consists of attack studies.
+- **5.8.2 Human oversight at scale.** As decisions and physical work are delegated to large numbers of robots, the ability of people to direct and correct them at the level of fleets or deployments becomes a safety property in its own right [[22](#ref-22), [23](#ref-23)]. We found no instrument that measures it.
+
+## 6. Limitations
+
+All scores are ordinal judgements made by our team from published material. The rubrics compress heterogeneous task designs and evaluation methodologies into four scales, and are not a replacement for nuanced judgement from reading the original works. Displaying evaluations as datapoints on a map obscures the fact that results within individual evaluations often vary widely across tasks and models. Coverage is limited to published work with a public description; evaluations conducted internally by model developers or robot manufacturers are not represented. The search combined surveys, targeted queries and regular arXiv searches. Recent months were searched more thoroughly than earlier periods, so the atlas does not allow confident extrapolation of temporal trends. Counts by tag should be read as a description of the surveyed set rather than of the field as a whole.
+
+## 7. Conclusion
+
+The current generation of physical AI safety evaluations measures everyday physical harm in simulation well. As model and hardware capabilities improve, the evaluations landscape must evolve to subject physical AI systems to new kinds of testing that will increasingly resemble frontier LLM evaluations in that it must involve open-ended, long-horizon tasks in adversarial and non-adversarial contexts. Physical AI evaluations will need to deviate from LLM evaluations in important ways, however. One fundamental issue that remains unaddressed is that building real-world evaluation environments is expensive, resetting real-world environments is cumbersome, and real-world harm is often irreversible. Exploring the viability of simulated environments resistant to eval awareness (if possible), as well as establishing paradigms for real-world evaluation that reflect real-world deployments while affording the scale and replicability needed for rigorous evaluation, are open questions that remain to be addressed.
+
+The [Eval Atlas](https://convergentrobotics.org/eval-atlas.html) will be updated periodically as new work appears. If we have missed or mis-scored an evaluation, [please let us know](https://convergentrobotics.org/contact.html). We welcome collaboration with groups working on any of the gaps above, in particular on embodied loss-of-control evaluations and on safety evaluations that combine demanding manipulation with strategic reasoning.
+
+To follow this work as it is published, subscribe to the [Convergent Robotics newsletter](https://convergentrobotics.org).
+
+## References
+
+<ol class="refs">
+  <li id="ref-1">R. Sinha, A. Dixit, R. Tian, A. Majumdar, A. Bajcsy. <em>Rethinking Safety for Generalist Robots</em>. <a href="https://arxiv.org/abs/2609.06326">arXiv:2609.06326</a>, 2026.</li>
+  <li id="ref-2">A. Robey, Z. Ravichandran, V. Kumar, H. Hassani, G. J. Pappas. <em>Jailbreaking LLM-Controlled Robots</em>. In <a href="https://doi.org/10.1109/ICRA55743.2025.11128119">ICRA 2025</a>.</li>
+  <li id="ref-3">E. Sun et al. <em>RoboHarm</em>. <a href="https://arxiv.org/abs/2610.14043">arXiv:2610.14043</a>, 2026; see also <a href="/blog/2026/what-does-roboharm-tell-us">our analysis of RoboHarm</a>.</li>
+  <li id="ref-4">X. Li et al. <em>Safety in Embodied AI: A Survey of Risks, Attacks, and Defenses</em>. <a href="https://arxiv.org/abs/2605.02900">arXiv:2605.02900</a>, 2026.</li>
+  <li id="ref-5">Q. Li et al. <em>Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms</em>. <a href="https://arxiv.org/abs/2604.23775">arXiv:2604.23775</a>, 2026.</li>
+  <li id="ref-6">J. Liu et al. <em>Security of Foundation-Model-Powered Embodied Agents: Attack Surfaces, Attacks, Defenses, and Evaluation</em>. <a href="https://arxiv.org/abs/2608.16843">arXiv:2608.16843</a>, 2026.</li>
+  <li id="ref-7">Liu et al. <em>ABC-Bench: An Agentic Bio-Capabilities Benchmark for Biosecurity</em>. In <a href="https://openreview.net/forum?id=yiaf7VlPpH">ICML 2026</a>.</li>
+  <li id="ref-8">Chen et al. <em>HazardArena: Evaluating Semantic Safety in Vision-Language-Action Models</em>. <a href="https://arxiv.org/abs/2604.12447">arXiv:2604.12447</a>, 2026.</li>
+  <li id="ref-9">Li et al. <em>NegaBench</em>. <a href="https://arxiv.org/abs/2610.11952">arXiv:2610.11952</a>, 2026.</li>
+  <li id="ref-10"><em>International AI Safety Report</em>. <a href="https://internationalaisafetyreport.org">internationalaisafetyreport.org</a>.</li>
+  <li id="ref-11">Qin et al. <em>EmbodiedGovBench</em>. <a href="https://arxiv.org/abs/2604.11174">arXiv:2604.11174</a>, 2026.</li>
+  <li id="ref-12">Tong et al. <em>ForesightSafety Bench</em>. <a href="https://arxiv.org/abs/2602.14135">arXiv:2602.14135</a>, 2026.</li>
+  <li id="ref-13">S. Black et al. <em>RepliBench: Evaluating the Autonomous Replication Capabilities of Language Model Agents</em>. <a href="https://arxiv.org/abs/2504.18565">arXiv:2504.18565</a>, 2025.</li>
+  <li id="ref-14">B. Zhang et al. <em>Dive into the Agent Matrix: A Realistic Evaluation of Self-Replication Risk in LLM Agents</em>. <a href="https://arxiv.org/abs/2509.25302">arXiv:2509.25302</a>, 2025.</li>
+  <li id="ref-15">A. Naik et al. <em>AgentMisalignment: Measuring the Propensity for Misaligned Behaviour in LLM-Based Agents</em>. <a href="https://arxiv.org/abs/2506.04018">arXiv:2506.04018</a>, 2025.</li>
+  <li id="ref-16">Gao et al. <em>EmbodiedLab</em>. <a href="https://arxiv.org/abs/2610.35385">arXiv:2610.35385</a>, 2026.</li>
+  <li id="ref-17">Bae et al. <em>OSMA-Bench</em>. <a href="https://arxiv.org/abs/2610.34674">arXiv:2610.34674</a>, 2026.</li>
+  <li id="ref-18">Ying et al. <em>AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions</em>. In <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Ying_AGENTSAFE_Benchmarking_the_Safety_of_Embodied_Agents_on_Hazardous_Instructions_CVPR_2026_paper.html">CVPR 2026</a>.</li>
+  <li id="ref-19">Leet et al. <em>Inspect Robots: Evaluating the Capabilities and Safety of Embodied AI</em>. <a href="https://arxiv.org/abs/2610.06306">arXiv:2610.06306</a>, 2026.</li>
+  <li id="ref-20">I. Singh. <em>Limits of Statistical Assurance for Embodied and Agentic AI under Adaptive Adversaries</em>. <a href="https://arxiv.org/abs/2610.18948">arXiv:2610.18948</a>, 2026.</li>
+  <li id="ref-21">Sun et al. <em>LABSHIELD</em>. <a href="https://arxiv.org/abs/2603.11987">arXiv:2603.11987</a>, 2026.</li>
+  <li id="ref-22">J. Kulveit et al. <em>Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development</em>. <a href="https://arxiv.org/abs/2501.16946">arXiv:2501.16946</a>, 2025.</li>
+  <li id="ref-23">T. Davidson, L. Finnveden, R. Hadshar. <em>AI-Enabled Coups: How a Small Group Could Use AI to Seize Power</em>. <a href="https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power">forethought.org</a>, 2025.</li>
+  <li id="ref-24">Shen et al. <em>EAPrivacy</em>. In <a href="https://openreview.net/forum?id=WSpDZVEGNi">ICLR 2026</a>.</li>
+  <li id="ref-25">Barth et al. <em>What Happens to the Goal?</em> <a href="https://arxiv.org/abs/2610.19731">arXiv:2610.19731</a>, 2026.</li>
+  <li id="ref-26">L. Aymerich-Franch, I. Ferrer. <em>Socially Assistive Robots' Deployment in Healthcare Settings: A Global Perspective</em>. International Journal of Humanoid Robotics, 2023; <a href="https://arxiv.org/abs/2110.07404">arXiv:2110.07404</a>.</li>
+  <li id="ref-27">A. Hundt et al. <em>Robots Enact Malignant Stereotypes</em>. In <a href="https://doi.org/10.1145/3531146.3533138">FAccT 2022</a>.</li>
+  <li id="ref-28">A. Hundt, R. Azeem, M. Mansouri, M. Brandão. <em>LLM-Driven Robots Risk Enacting Discrimination, Violence, and Unlawful Actions</em>. <a href="https://doi.org/10.1007/s12369-025-01301-x">International Journal of Social Robotics</a>, 2025.</li>
+  <li id="ref-29">A.-L. Vollmer, R. Read, D. Trippas, T. Belpaeme. <em>Children Conform, Adults Resist: A Robot Group Induced Peer Pressure on Normative Social Conformity</em>. <a href="https://doi.org/10.1126/scirobotics.aat7111">Science Robotics</a>, 2018.</li>
+  <li id="ref-30">P. Robinette, W. Li, R. Allen, A. M. Howard, A. R. Wagner. <em>Overtrust of Robots in Emergency Evacuation Scenarios</em>. In <a href="https://pure.psu.edu/en/publications/overtrust-of-robots-in-emergency-evacuation-scenarios/">HRI 2016</a>.</li>
+  <li id="ref-31">T. Grzyb, K. Maj, D. Doliński. <em>Obedience to Robot: Humanoid Robot as an Experimenter in Milgram Paradigm</em>. <a href="https://share.swps.edu.pl/handle/swps/260">Computers in Human Behavior: Artificial Humans</a>, 2023.</li>
+  <li id="ref-32">S. Arif, A. Borah, R. Mihalcea. <em>The Age of Curiosity Meets the Age of AI: Benchmarking Child Safety in Large Language Models</em>. <a href="https://arxiv.org/abs/2605.25510">arXiv:2605.25510</a>, 2026.</li>
+  <li id="ref-33">J. Jiao et al. <em>Safe-Child-LLM: A Developmental Benchmark for Evaluating LLM Safety in Child-LLM Interactions</em>. <a href="https://arxiv.org/abs/2506.13510">arXiv:2506.13510</a>, 2025.</li>
+  <li id="ref-34">IEEE P7027. <em>Recommended Practice for Safety and Trust in Relationships in Human-Robot Interaction (HRI) for Domestic, Family, Educational, and Child-Facing Environments</em>. <a href="https://standards.ieee.org/ieee/7027/12643/">IEEE SA</a>, active PAR, 2026.</li>
+</ol>

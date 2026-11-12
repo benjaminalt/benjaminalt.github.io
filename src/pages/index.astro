@@ -24,28 +24,13 @@ const totalPubs = pubs.length;
       <p class="statement">
         I want to live in a world in which robots help us live happier, healthier lives.
       </p>
-      <p class="sub measure">
-        To get there, we need robot intelligence that we can understand, test and shape
-        according to our needs.
+      <p class="roles">
+        <span class="role"><span class="mark" aria-hidden="true">🏗️</span><a href="https://convergentrobotics.org" target="_blank" rel="noopener">Convergent Robotics</a></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="role"><span class="mark" aria-hidden="true">🧪</span><a href="https://aicor.io" target="_blank" rel="noopener">AICOR Solutions</a></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="role"><span class="mark" aria-hidden="true">🎓</span><a href="https://ai.uni-bremen.de/" target="_blank" rel="noopener">University of Bremen</a></span>
       </p>
-
-      <ul class="roles">
-        <li>
-          <span class="mark" aria-hidden="true">🏗️ </span>
-          Building <a href="https://convergentrobotics.org" target="_blank" rel="noopener">Convergent Robotics</a>, a
-          research organization for safe physical AI
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">🧪 </span>
-          Cofounder, <a href="https://aicor.io" target="_blank" rel="noopener">AICOR Solutions</a>: a safe physical
-          intelligence platform for industrial and lab automation
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">🎓 </span>
-          Associate Member, <a href="https://ai.uni-bremen.de/" target="_blank" rel="noopener">AICOR Institute for
-          Artificial Intelligence</a>, University of Bremen
-        </li>
-      </ul>
     </section>
 
     <hr class="rule" />
@@ -98,34 +83,19 @@ const totalPubs = pubs.length;
     max-width: 22ch;
     text-wrap: balance;
   }
-  .sub {
-    margin-block-start: 1.1rem;
+  .roles {
+    margin-block-start: 1.5rem;
     color: var(--muted);
     font-size: var(--step-1);
-    line-height: 1.5;
   }
-  .roles {
-    list-style: none;
-    padding: 0;
-    margin-block-start: 2rem;
-    max-width: var(--measure);
-  }
-  /* Hanging indent: the marker stays in the inline flow, so the emoji sits on
-     the text baseline on its own without hand-tuned offsets. */
-  .roles li {
-    padding-block: 0.4rem;
-    padding-inline-start: 2rem;
-    text-indent: -2rem;
-    color: var(--muted);
-  }
+  .roles a { color: var(--text); }
+  .role { white-space: nowrap; }
+  .sep { margin-inline: 0.6em; }
   .mark {
-    display: inline-block;
-    width: 2rem;
-    text-indent: 0;
+    margin-inline-end: 0.3em;
     font-size: 0.95em;
     font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   }
-  .roles a { color: var(--text); }
 
   /* News used to sit below Writing, where it was easy to scroll past. */
   .cols {

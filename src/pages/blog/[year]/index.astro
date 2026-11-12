@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Base from '../../../layouts/Base.astro';
+import BlogLayout from '../../../layouts/BlogLayout.astro';
 import PostList from '../../../components/PostList.astro';
 import { allPosts, postYear, type Post } from '../../../lib/content';
 
@@ -17,7 +17,7 @@ interface Props { posts: Post[]; year: number }
 const { posts, year } = Astro.props;
 ---
 
-<Base title={`Writing · ${year}`}>
+<BlogLayout title={`Writing · ${year}`} activeYear={year}>
   <header class="head">
     <p class="label">Archive</p>
     <h1>{year}</h1>
@@ -25,7 +25,7 @@ const { posts, year } = Astro.props;
   </header>
   <PostList posts={posts} />
   <p class="back mono"><a href="/blog/">← all writing</a></p>
-</Base>
+</BlogLayout>
 
 <style>
   .head { margin-block-end: 2rem; }

@@ -1,0 +1,125 @@
+---
+/* Shell for the Writing listings (index, pages, tag/category/year archives):
+   the list on the left, a sticky sidebar with tag and year navigation on the
+   right, mirroring the front page's "Recent" column. Everything links to the
+   static archive pages, so it needs no JS and composes with pagination. */
+import Base from './Base.astro';
+import { allPosts, postYear, slugifyTag } from '../lib/content';
+import { DISPLAY_TAGS } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Tag label to highlight in the sidebar. */
+  activeTag?: string;
+  /** Year to highlight in the sidebar. */
+  activeYear?: number;
+}
+const { title, description, activeTag, activeYear } = Astro.props;
+
+const posts = await allPosts();
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    const slug = slugifyTag(tag);
+    tagCounts.set(slug, (tagCounts.get(slug) ?? 0) + 1);
+  }
+}
+const tags = DISPLAY_TAGS.map((t) => ({ label: t, slug: slugifyTag(t), count: tagCounts.get(slugifyTag(t)) ?? 0 }))
+  .filter((t) => t.count > 0);
+
+const yearCounts = new Map<number, number>();
+for (const post of posts) yearCounts.set(postYear(post), (yearCounts.get(postYear(post)) ?? 0) + 1);
+const years = [...yearCounts].sort(([a], [b]) => b - a);
+
+const activeSlug = activeTag ? slugifyTag(activeTag) : undefined;
+const unfiltered = !activeSlug && activeYear === undefined;
+---
+
+<Base title={title} description={description} bare>
+  <div class="container cols">
+    <div class="main flow">
+      <slot />
+    </div>
+
+    <aside class="side" aria-label="Browse writing">
+      {tags.length > 0 && (
+        <nav class="block" aria-label="Tags">
+          <ul class="tags mono">
+            <li><a href="/blog/" aria-current={unfiltered ? 'page' : undefined}>all</a></li>
+            {tags.map((t) => (
+              <li>
+                <a href={`/blog/tag/${t.slug}/`} aria-current={t.slug === activeSlug ? 'page' : undefined}>
+                  {t.label}<span class="count">{t.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      <nav class="block" aria-label="Years">
+        <ul class="years mono">
+          {years.map(([year, count]) => (
+            <li>
+              <a href={`/blog/${year}/`} aria-current={year === activeYear ? 'page' : undefined}>
+                <span>{year}</span><span class="count">{count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2.5rem clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: start;
+  }
+  .main { max-width: var(--measure); }
+  .side {
+    position: sticky;
+    inset-block-start: 1.5rem;
+    font-size: var(--step--1);
+  }
+  .block + .block { margin-block-start: 2.25rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; color: var(--muted); }
+  a:hover,
+  a[aria-current='page'] { color: var(--accent); }
+  .count { opacity: 0.6; font-size: 0.9em; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tags a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    padding: 0.15em 0.6em;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .tags a:hover,
+  .tags a[aria-current='page'] { border-color: var(--accent); }
+
+  .years a {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.35rem;
+    border-block-end: 1px solid var(--rule);
+  }
+  .years a[aria-current='page'] { font-weight: 600; }
+
+  /* Narrow screens: sidebar moves above the list; years flow inline so they
+     don't push the posts a screen down. */
+  @media (max-width: 60rem) {
+    .cols { grid-template-columns: 1fr; }
+    .side { position: static; order: -1; }
+    .years { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+    .years a { gap: 0.4em; padding-block: 0; border: 0; }
+  }
+</style>

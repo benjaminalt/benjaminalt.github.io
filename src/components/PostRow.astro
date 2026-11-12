@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../lib/content';
-import { postUrl, isoDate } from '../lib/content';
+import { postUrl, isoDate, slugifyTag } from '../lib/content';
 import { DISPLAY_TAGS } from '../consts';
 
 interface Props { post: Post; showDescription?: boolean }
@@ -14,7 +14,7 @@ const shown = post.data.tags.filter((t) => (DISPLAY_TAGS as readonly string[]).i
   {showDescription && post.data.description && <p class="desc">{post.data.description}</p>}
   <p class="meta mono">
     <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
-    {shown.map((t) => <><span class="sep">·</span><span class="tag">{t}</span></>)}
+    {shown.map((t) => <><span class="sep">·</span><a class="tag" href={`/blog/tag/${slugifyTag(t)}/`}>{t}</a></>)}
   </p>
 </article>
 
@@ -39,4 +39,6 @@ const shown = post.data.tags.filter((t) => (DISPLAY_TAGS as readonly string[]).i
     flex-wrap: wrap;
   }
   .sep { opacity: 0.5; }
+  .tag { text-decoration: none; color: inherit; }
+  .tag:hover { color: var(--accent); }
 </style>

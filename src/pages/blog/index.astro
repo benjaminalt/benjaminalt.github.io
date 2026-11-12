@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
 import PostList from '../../components/PostList.astro';
 import Pagination from '../../components/Pagination.astro';
 import { allPosts } from '../../lib/content';
@@ -9,13 +9,13 @@ const posts = await allPosts();
 const total = Math.max(1, Math.ceil(posts.length / SITE.postsPerPage));
 ---
 
-<Base title="Writing" description="Essays and notes on life and robots.">
+<BlogLayout title="Writing" description="Essays and notes on life and robots.">
   <header class="head">
     <h1>Writing</h1>
   </header>
   <PostList posts={posts.slice(0, SITE.postsPerPage)} />
   <Pagination page={1} total={total} />
-</Base>
+</BlogLayout>
 
 <style>
   .head { margin-block-end: 2rem; }

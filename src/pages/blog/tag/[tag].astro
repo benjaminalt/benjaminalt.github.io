@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Base from '../../../layouts/Base.astro';
+import BlogLayout from '../../../layouts/BlogLayout.astro';
 import PostList from '../../../components/PostList.astro';
 import { allPosts, slugifyTag, type Post } from '../../../lib/content';
 
@@ -24,7 +24,7 @@ interface Props { label: string; posts: Post[] }
 const { label, posts } = Astro.props;
 ---
 
-<Base title={`Tagged ${label}`}>
+<BlogLayout title={`Tagged ${label}`} activeTag={label}>
   <header class="head">
     <p class="label">Tag</p>
     <h1 class="mono">{label}</h1>
@@ -32,7 +32,7 @@ const { label, posts } = Astro.props;
   </header>
   <PostList posts={posts} />
   <p class="back mono"><a href="/blog/">← all writing</a></p>
-</Base>
+</BlogLayout>
 
 <style>
   .head { margin-block-end: 2rem; }

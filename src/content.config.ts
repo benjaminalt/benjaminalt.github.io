@@ -29,6 +29,9 @@ const posts = defineCollection({
     /** Provenance for co-authored or cross-posted pieces, and any thanks owed.
      *  Both render above the contents; inline HTML is allowed so they can link. */
     note: z.string().optional(),
+    /** Cross-posts only: URL of the original. Becomes <link rel="canonical">, so
+     *  search engines credit the original instead of treating this as a duplicate. */
+    canonical: z.string().url().optional(),
     acknowledgements: z.string().optional(),
     math: z.boolean().default(false),
     toc: z.boolean().default(false),

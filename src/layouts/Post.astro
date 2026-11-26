@@ -15,6 +15,7 @@ const tags: string[] = (post.data as any).tags ?? [];
 const math: boolean = (post.data as any).math ?? false;
 const note: string | undefined = (post.data as any).note;
 const acknowledgements: string | undefined = (post.data as any).acknowledgements;
+const canonical: string | undefined = (post.data as any).canonical;
 // Preview card: explicit frontmatter `image`, else the banner the post opens with.
 const image = (post.data as any).image ?? bannerImage(post as Post);
 const ogImage = image
@@ -22,7 +23,7 @@ const ogImage = image
   : undefined;
 ---
 
-<Base title={title} description={description} bare ogType="article" publishedTime={date} ogImage={ogImage}>
+<Base title={title} description={description} bare ogType="article" publishedTime={date} ogImage={ogImage} canonical={canonical}>
   {math && <link rel="stylesheet" href="/katex/katex.min.css" slot="head" />}
   <article class="container">
     <header class="head">

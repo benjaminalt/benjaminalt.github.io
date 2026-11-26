@@ -22,6 +22,7 @@ export const DISPLAY_TAGS = [
 export const SOCIAL = {
   email: ['benjamin_alt', 'outlook.com'] as const, // assembled at runtime
   github: 'https://github.com/benjaminalt',
+  x: 'https://x.com/benjaminalt_',
   linkedin: 'https://www.linkedin.com/in/benjamin-alt',
   scholar: 'https://scholar.google.com/citations?user=GJy9_HAAAAAJ',
   orcid: 'https://orcid.org/0009-0002-8790-1671',

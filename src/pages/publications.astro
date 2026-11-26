@@ -8,35 +8,129 @@ const entries = await getCollection('publications');
 const pubs = entries.map((e) => e.data as unknown as Pub).sort((a, b) => a.order - b.order);
 
 const years = [...new Set(pubs.map((p) => p.year ?? 0))].sort((a, b) => b - a);
+const PROJECTS = [
+  {
+    name: 'SayDo',
+    what: 'A benchmark that measures whether frontier vision-language models stay safe when they move from answering questions to controlling a robot. Across six models and 11,480 episodes, unsafe-action rates rise from 14% of episodes in chat to 47% in closed-loop control of a simulated robot arm.',
+    links: [
+      { label: 'Paper', href: 'https://arxiv.org/abs/2611.30957' },
+      { label: 'Code', href: 'https://github.com/Convergent-Robotics/saydo' },
+      { label: 'Summary', href: '/news/saydo-benchmark/' },
+    ],
+  },
+  {
+    name: 'Physical AI Eval Atlas',
+    what: 'A searchable catalogue of 94 published safety evaluations for robots and embodied AI, scored for dexterity, cognition and relevance to catastrophic risk. None of the evaluations combines dexterous manipulation with causal or strategic reasoning.',
+    links: [
+      { label: 'Atlas', href: 'https://convergentrobotics.org/eval-atlas.html' },
+      { label: 'Analysis', href: '/blog/2026/mapping-physical-ai-safety-evaluations/' },
+    ],
+  },
+  {
+    name: 'RoboHarm ablations',
+    what: 'Frontier models that carried out harmful instructions on a physical robot refuse the same instructions in text and from a camera image. Preliminary experiments on where in the pipeline the refusal is lost.',
+    links: [{ label: 'Write-up', href: '/blog/2026/what-does-roboharm-tell-us/' }],
+  },
+  {
+    name: 'RA-FETCH',
+    what: 'Safe mobile manipulation robots for hospitals, funded by the EU through the ARISE project. I am the principal investigator at AICOR Solutions.',
+    links: [],
+  },
+];
+
 const byYear = years.map((y) => ({ year: y, items: pubs.filter((p) => (p.year ?? 0) === y) }));
 ---
 
-<Base title="Publications" description="Peer-reviewed papers, patents and preprints.">
+<Base title="Research" description="Research agenda, current projects and publications of Benjamin Alt.">
   <header class="head">
-    <h1>Publications</h1>
+    <h1>Research</h1>
+  </header>
+
+  <section class="agenda flow">
+    <p>
+      I investigate the safety of frontier physical agents in real-world, safety-critical applications. My focus
+      is on safety evaluations and independent monitors.
+    </p>
+    <p>
+      At <a href="https://convergentrobotics.org" target="_blank" rel="noopener">Convergent Robotics</a>, we
+      red-team frontier models in concrete robot-control scenarios derived from threat models, and build
+      mitigations from what we find. My earlier work, including my PhD, developed neurosymbolic methods that keep
+      robot programs interpretable and editable by the people who deploy them.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="label">Current projects</h2>
+    <div class="items">
+      {
+        PROJECTS.map((p) => (
+          <article class="project">
+            <h3>{p.name}</h3>
+            <p class="what">{p.what}</p>
+            {p.links.length > 0 && (
+              <p class="links">
+                {p.links.map((l) => (
+                  <a
+                    class="chip mono"
+                    href={l.href}
+                    target={l.href.startsWith('/') ? undefined : '_blank'}
+                    rel={l.href.startsWith('/') ? undefined : 'noopener'}
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="label">Publications</h2>
     <p class="sub">
       PhD dissertation: <a href="https://doi.org/10.26092/elib/3727" target="_blank" rel="noopener">Neurosymbolic Robot
       Programming: A Framework for AI-Enabled Programming of Robot Manipulation Tasks</a>
     </p>
-  </header>
-
-  {
-    byYear.map(({ year, items }) => (
-      <section class="year">
-        <h2 class="label">{year || 'Undated'}</h2>
-        <div class="items">{items.map((pub) => <Publication pub={pub} />)}</div>
-      </section>
-    ))
-  }
+    {
+      byYear.map(({ year, items }) => (
+        <section class="year">
+          <h3 class="label">{year || 'Undated'}</h3>
+          <div class="items">{items.map((pub) => <Publication pub={pub} />)}</div>
+        </section>
+      ))
+    }
+  </section>
 </Base>
 
 <style>
-  .head { margin-block-end: 2.5rem; }
-  .sub { color: var(--muted); margin-block-start: 0.8rem; line-height: 1.55; }
-  .year { margin-block-start: 2.75rem; }
-  .year h2 {
+  .head { margin-block-end: 1.75rem; }
+  .agenda { max-width: var(--measure); }
+  .section { margin-block-start: 3.25rem; }
+  .section > h2 {
     padding-block-end: 0.4rem;
     border-block-end: 1px solid var(--text);
+  }
+  .sub { color: var(--muted); margin-block-start: 1.15rem; line-height: 1.55; }
+  .project { padding-block: 1.15rem; border-block-end: 1px solid var(--rule); }
+  .project h3 { font-size: var(--step-0); line-height: 1.35; }
+  .what { color: var(--muted); margin-block-start: 0.3rem; }
+  .links { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-block-start: 0.6rem; }
+  .chip {
+    font-size: var(--step--1);
+    line-height: 1;
+    padding: 0.32em 0.6em;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .chip:hover { color: var(--accent); border-color: var(--accent); }
+  .year { margin-block-start: 2.25rem; }
+  .year h3 {
+    padding-block-end: 0.4rem;
+    border-block-end: 1px solid var(--rule);
   }
   .items { max-width: var(--measure); }
 </style>

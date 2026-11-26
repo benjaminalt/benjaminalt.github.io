@@ -1,37 +1,93 @@
 ---
 import Base from '../layouts/Base.astro';
+
+type Row = { when: string; what: string; where?: string; detail?: string };
+
+const EXPERIENCE: Row[] = [
+  { when: '2026–', what: 'Cofounder and CTO', where: 'Convergent Robotics, London', detail: 'Independent research lab for physical AI safety.' },
+  { when: '2025–', what: 'Cofounder', where: 'AICOR Solutions, Bremen', detail: 'Chief Scientific Officer until April 2026. Principal investigator of the EU project RA-FETCH on safe robots in hospitals.' },
+  { when: '2025–2026', what: 'Technical Director', where: 'AICOR Institute for Artificial Intelligence, University of Bremen', detail: 'Directed open-source AI infrastructure for safe, interpretable robot systems.' },
+  { when: '2019–2025', what: 'Research Scientist, then Senior Team Lead Research', where: 'ArtiMinds Robotics, Karlsruhe', detail: 'Set the machine learning research agenda, managed a team of 7 researchers and led 8 publicly funded projects.' },
+];
+
+const EDUCATION: Row[] = [
+  { when: '2020–2025', what: 'PhD in Computer Science, magna cum laude', where: 'University of Bremen', detail: 'Advisor: Prof. Dr. Michael Beetz.' },
+  { when: '2017–2019', what: 'MSc in Computer Science, with distinction', where: 'Karlsruhe Institute of Technology' },
+  { when: '2015–2017', what: 'BSc in Computer Science', where: 'Karlsruhe Institute of Technology' },
+  { when: '2012–2015', what: 'BA in Political Science, summa cum laude', where: 'Sciences Po Paris and Princeton University' },
+];
+
+const FUNDING: Row[] = [
+  { when: '2026', what: 'Coefficient Giving career transition grant', detail: 'Building an agenda for safe physical AI.' },
+  { when: '2026', what: 'BlueDot Impact rapid grant', detail: 'Measuring misalignment in physical AI systems.' },
+  { when: '2026–', what: 'EU SFTP grant, ARISE project (PI)', detail: 'RA-FETCH: safe mobile manipulation robots in hospitals.' },
+  { when: '2026–2028', what: 'MATENA innovate! transfer project (Co-PI)', detail: 'TWINSPACE: digital twin-based automated fiber placement for aerospace components.' },
+  { when: '2025–2026', what: 'German Academic Exchange Service (DAAD) grant (PI)', detail: 'Digital twins for household autonomous robots.' },
+];
+
+const TALKS: Row[] = [
+  { when: '2026', what: 'Semantic Digital Twins and Virtual Robot Labs for Reproducible, Accessible Scientific Discovery', where: 'Invited talk, ICRA 2026 workshop on AI and robotics for natural science laboratories, Vienna' },
+  { when: '2026', what: 'Threat Models & Mitigations from Physical AGI', where: 'Safe AI Germany (SAIGE), Berlin' },
+  { when: '2025', what: 'Hybrid AI for Safe Embodied Intelligence', where: 'Robotics and Biology Lab, Technische Universität Berlin' },
+  { when: '2025', what: 'Semantic Digital Twins for Robust and Flexible Robot Behavior', where: 'Keynote, RSS 2025 workshop on semantic reasoning and goal understanding in robotics, Los Angeles' },
+  { when: '2024', what: 'Bridging the AI Application Gap in Industrial Robotics with Ontologies and Standards', where: 'ICRA 2024 workshop on ontologies and standards for robotics and automation, Yokohama' },
+];
+
+const SECTIONS = [
+  { title: 'Experience', rows: EXPERIENCE },
+  { title: 'Education', rows: EDUCATION },
+  { title: 'Funding', rows: FUNDING, note: 'Selected. The academic CV lists all 21 grants, including 11 as PI or Co-PI.' },
+  { title: 'Invited talks', rows: TALKS, note: 'Selected. The academic CV has the full list.' },
+];
 ---
 
-<Base title="CV" description="Curriculum vitae and résumé for Benjamin Alt.">
+<Base title="CV" description="Curriculum vitae of Benjamin Alt: experience, education, funding and invited talks.">
   <header class="head">
     <h1>CV</h1>
-    <p class="sub">
-      Roboticist building safe physical AI.
-    </p>
+    <p class="sub">Roboticist building safe physical AI.</p>
   </header>
 
   <div class="downloads">
     <a class="card" href="/assets/pdf/cv.pdf">
       <span class="kind mono">Academic CV</span>
-      <span class="desc">Full publication list, talks, teaching and service.</span>
+      <span class="desc">Full publication list, grants, talks, academic service.</span>
       <span class="get mono">PDF →</span>
     </a>
     <a class="card" href="/assets/pdf/resume.pdf">
       <span class="kind mono">Résumé</span>
-      <span class="desc">Two-page short resume.</span>
+      <span class="desc">Two-page CV.</span>
       <span class="get mono">PDF →</span>
     </a>
   </div>
 
-  <p class="note">
-    See also <a href="/publications/">publications</a>.
-  </p>
+  {
+    SECTIONS.map((s) => (
+      <section class="section">
+        <h2 class="label">{s.title}</h2>
+        <ul class="rows">
+          {s.rows.map((r) => (
+            <li class="row">
+              <span class="when mono">{r.when}</span>
+              <div>
+                <p class="what">{r.what}</p>
+                {r.where && <p class="where">{r.where}</p>}
+                {r.detail && <p class="detail">{r.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        {s.note && <p class="note">{s.note}</p>}
+      </section>
+    ))
+  }
+
+  <p class="note">See also <a href="/publications/">research and publications</a>.</p>
 </Base>
 
 <style>
   .head { margin-block-end: 2.25rem; }
   .sub { color: var(--muted); margin-block-start: 0.8rem; font-size: var(--step-1); line-height: 1.5; }
-  .downloads { display: grid; gap: 1rem; max-width: var(--measure); }
+  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
   .card {
     display: grid;
     gap: 0.35rem;
@@ -45,5 +101,24 @@ import Base from '../layouts/Base.astro';
   .kind { font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; }
   .desc { color: var(--muted); }
   .get { font-size: var(--step--1); color: var(--accent); }
-  .note { margin-block-start: 2rem; color: var(--muted); font-size: var(--step--1); }
+
+  .section { margin-block-start: 3rem; }
+  .section h2 { padding-block-end: 0.4rem; border-block-end: 1px solid var(--text); }
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    padding-block: 0.9rem;
+    border-block-end: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .when { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+  .what { font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+  .where, .detail { color: var(--muted); font-size: var(--step--1); line-height: 1.5; margin-block-start: 0.2rem; }
+  .where { color: var(--text); }
+  .note { margin-block-start: 1rem; color: var(--muted); font-size: var(--step--1); }
+  @media (max-width: 34rem) {
+    .row { grid-template-columns: 1fr; }
+  }
 </style>

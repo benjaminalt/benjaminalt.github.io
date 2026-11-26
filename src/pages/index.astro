@@ -4,10 +4,13 @@ import Base from '../layouts/Base.astro';
 import PostRow from '../components/PostRow.astro';
 import NewsRow from '../components/NewsRow.astro';
 import Publication from '../components/Publication.astro';
+import MailLink from '../components/MailLink.astro';
 import { allPosts, allNews } from '../lib/content';
+import { SITE, SOCIAL } from '../consts';
 import type { Publication as Pub } from '../loaders/bibtex';
 
-const posts = (await allPosts()).slice(0, 5);
+/* The front page is the professional profile; personal essays stay in the blog. */
+const posts = (await allPosts()).filter((p) => !p.data.tags.includes('personal')).slice(0, 3);
 const news = (await allNews()).slice(0, 5);
 
 const pubs = await getCollection('publications');
@@ -16,21 +19,63 @@ const selected = pubs
   .filter((p) => p.selected)
   .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 const totalPubs = pubs.length;
+
+const ROLES = [
+  { role: 'Cofounder and CTO', org: 'Convergent Robotics', href: 'https://convergentrobotics.org' },
+  { role: 'Cofounder', org: 'AICOR Solutions', href: 'https://aicor.io' },
+  { role: 'PhD in Computer Science', org: 'University of Bremen', href: 'https://ai.uni-bremen.de/' },
+];
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.title,
+  url: SITE.url,
+  image: new URL('/assets/img/portrait.jpg', SITE.url).href,
+  description: SITE.description,
+  jobTitle: 'Cofounder and CTO',
+  worksFor: [
+    { '@type': 'Organization', name: 'Convergent Robotics', url: 'https://convergentrobotics.org' },
+    { '@type': 'Organization', name: 'AICOR Solutions', url: 'https://aicor.io' },
+  ],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of Bremen' },
+    { '@type': 'CollegeOrUniversity', name: 'Karlsruhe Institute of Technology' },
+  ],
+  knowsAbout: ['Robotics', 'AI safety', 'Physical AI', 'Neurosymbolic AI'],
+  sameAs: [SOCIAL.orcid, SOCIAL.scholar, SOCIAL.github, SOCIAL.linkedin, SOCIAL.x],
+};
 ---
 
 <Base bare>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <div class="container">
     <section class="hero">
-      <p class="statement">
-        I want to live in a world in which robots help us live happier, healthier lives.
-      </p>
-      <p class="roles">
-        <span class="role"><span class="mark" aria-hidden="true">🏗️</span><a href="https://convergentrobotics.org" target="_blank" rel="noopener">Convergent Robotics</a></span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span class="role"><span class="mark" aria-hidden="true">🧪</span><a href="https://aicor.io" target="_blank" rel="noopener">AICOR Solutions</a></span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span class="role"><span class="mark" aria-hidden="true">🎓</span><a href="https://ai.uni-bremen.de/" target="_blank" rel="noopener">University of Bremen</a></span>
-      </p>
+      <div class="intro">
+        <h1 class="statement">Building the science of safe physical AI.</h1>
+        <ul class="roles">
+          {ROLES.map((r) => (
+            <li>
+              <span class="role">{r.role}</span>
+              <a href={r.href} target="_blank" rel="noopener">{r.org}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="contact mono">
+          <MailLink class="primary">Get in touch →</MailLink>
+          <a href="/cv/">CV</a>
+          <a href={SOCIAL.scholar} target="_blank" rel="noopener">Google Scholar</a>
+          <a href={SOCIAL.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+      <img
+        class="portrait"
+        src="/assets/img/portrait.jpg"
+        alt="Portrait of Benjamin Alt"
+        width="912"
+        height="1084"
+        decoding="async"
+      />
     </section>
 
     <hr class="rule" />
@@ -74,27 +119,59 @@ const totalPubs = pubs.length;
 </Base>
 
 <style>
-  .hero { padding-block: clamp(1rem, 0.5rem + 2vw, 2.5rem) 2.5rem; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, 8rem + 9vw, 15rem);
+    gap: clamp(2rem, 1rem + 4vw, 4rem);
+    align-items: start;
+    padding-block: clamp(0.5rem, 0.25rem + 1vw, 1.5rem) 2.75rem;
+  }
   .statement {
     font-size: var(--step-5);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.02em;
-    max-width: 22ch;
+    max-width: 16ch;
     text-wrap: balance;
   }
   .roles {
-    margin-block-start: 1.5rem;
-    color: var(--muted);
-    font-size: var(--step-1);
+    list-style: none;
+    padding: 0;
+    margin-block-start: 1.75rem;
+    display: grid;
+    gap: 0.3rem;
   }
-  .roles a { color: var(--text); }
-  .role { white-space: nowrap; }
-  .sep { margin-inline: 0.6em; }
-  .mark {
-    margin-inline-end: 0.3em;
-    font-size: 0.95em;
-    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  .roles li { display: flex; flex-wrap: wrap; gap: 0 0.6em; }
+  .role { color: var(--muted); }
+  .role::after { content: ','; }
+  .contact {
+    margin-block-start: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.4rem;
+    font-size: var(--step--1);
+  }
+  .contact :global(a) { color: var(--muted); text-decoration: none; }
+  .contact :global(a:hover) { color: var(--accent); }
+  .contact :global(a.primary) {
+    color: var(--bg);
+    background: var(--text);
+    padding: 0.55em 0.9em;
+    border-radius: var(--radius);
+  }
+  .contact :global(a.primary:hover) { background: var(--accent); color: var(--bg); }
+  .portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+  }
+  @media (max-width: 44rem) {
+    .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .portrait { order: -1; width: 7.5rem; }
   }
 
   /* News used to sit below Writing, where it was easy to scroll past. */

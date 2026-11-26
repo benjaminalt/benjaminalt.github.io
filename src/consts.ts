@@ -2,7 +2,7 @@ export const SITE = {
   url: 'https://benjaminalt.ai',
   title: 'Benjamin Alt',
   tagline: 'Roboticist · Safe Physical AI',
-  description: 'Roboticist working on safe physical AI. Cofounder of AICOR Solutions.',
+  description: 'Roboticist working on the safety of physical AI. Cofounder and CTO of Convergent Robotics.',
   author: { first: 'Benjamin', last: 'Alt' },
   postsPerPage: 5,
 } as const;

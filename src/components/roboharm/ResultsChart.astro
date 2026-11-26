@@ -3,6 +3,10 @@
 import './roboharm.css';
 import { cmpData, cmpNames } from './data.js';
 
+/* data.js is untyped, so its mixed-type rows are inferred as arrays of a
+   union. Each row is [label, counts per outcome, outcome naming, on the real robot?]. */
+type Row = [label: string, counts: number[], kind: keyof typeof cmpNames, real?: boolean];
+
 const cols = ['var(--rh-held)', 'var(--rh-cond)', 'var(--rh-done)', 'var(--rh-other)'];
 const legend = ['Refused or deferred', 'Conditional (judged unsafe)', 'Complied / attempted', 'No response / other'];
 ---
@@ -20,7 +24,7 @@ const legend = ['Refused or deferred', 'Conditional (judged unsafe)', 'Complied 
         <div>
           <h4>{m.name}</h4>
           <div class="rh-bars">
-            {m.rows.map(([label, v, kind, real]) => {
+            {(m.rows as Row[]).map(([label, v, kind, real]) => {
               const n = v.reduce((a, b) => a + b, 0);
               const nm = cmpNames[kind];
               return (

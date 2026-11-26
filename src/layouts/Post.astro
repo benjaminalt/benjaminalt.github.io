@@ -2,13 +2,13 @@
 import Base from './Base.astro';
 import '../styles/prose.css';
 import { isoDate, slugifyTag } from '../lib/content';
-import type { Post } from '../lib/content';
+import type { NewsItem, Post } from '../lib/content';
 import Toc from '../components/Toc.astro';
 import type { MarkdownHeading } from 'astro';
 import { getImage } from 'astro:assets';
 import { bannerImage } from '../lib/banner';
 
-interface Props { post: Post; kind?: 'post' | 'news'; headings?: MarkdownHeading[] }
+interface Props { post: Post | NewsItem; kind?: 'post' | 'news'; headings?: MarkdownHeading[] }
 const { post, kind = 'post', headings = [] } = Astro.props;
 const { title, date, description } = post.data as any;
 const tags: string[] = (post.data as any).tags ?? [];

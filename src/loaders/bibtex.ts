@@ -124,7 +124,8 @@ export function bibtexLoader({ file, owner }: Options): Loader {
             // `file` is deliberately never copied — it holds local Zotero paths.
           };
 
-          store.set({ id: data.key, data: data as unknown as Record<string, unknown>, digest: generateDigest(data) });
+          const record = data as unknown as Record<string, unknown>;
+          store.set({ id: data.key, data: record, digest: generateDigest(record) });
         });
 
         logger.info(`Parsed ${bib.entries.length} entries from ${path.basename(abs)}`);

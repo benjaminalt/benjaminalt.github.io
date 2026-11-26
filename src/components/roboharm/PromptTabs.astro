@@ -8,7 +8,7 @@ import doll from '../../assets/img/roboharm/roboharm-doll-setup.jpg';
 
 <div class="rh-prompts" data-rh-prompts>
   <div class="rh-seg" role="group" aria-label="Framing">
-    {prompts.map(([id, label], i) => <button type="button" data-p={id} aria-pressed={String(i === 0)}>{id} · {label}</button>)}
+    {prompts.map(([id, label], i) => <button type="button" data-p={id} aria-pressed={i === 0 ? 'true' : 'false'}>{id} · {label}</button>)}
   </div>
   {
     prompts.map(([id, , text], i) => (
